@@ -20,13 +20,9 @@ export const CartContextProvider = ({ children }) => {
         CartList.reduce((acc, el) => acc + el.cantidad * el.price, 0);
 
     const TotalWithTax = () => {
-        let Envio = (TotalPrice() + CalcTaxes()).toFixed(2);
-        if (Envio >= 18000) {
-            return Envio;
-        } else {
-            let suma = (parseInt(Envio) + 500).toFixed(2);
-            return suma;
-        }
+        const total = TotalPrice() + CalcTaxes();
+        const envio = total >= 18000 ? 0 : 500;
+        return (total + envio).toFixed(2);
     };
 
     const ClearCart = () => setCartList([]);
