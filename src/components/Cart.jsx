@@ -179,7 +179,7 @@ const Cart = () => {
 
                                 <Envio>
                                     <p>Envio:</p>
-                                    {TotalWithTax() >= 18000 ? (
+                                    {TotalPrice() + CalcTaxes() >= 18000 ? (
                                         <p style={{ color: "gray" }}>Gratis</p>
                                     ) : (
                                         <p style={{ color: "green" }}>+500</p>
