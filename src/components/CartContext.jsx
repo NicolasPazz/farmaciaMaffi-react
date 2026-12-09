@@ -34,7 +34,12 @@ export const CartContextProvider = ({ children }) => {
             setCartList(
                 CartList.map((TheSame) => {
                     return TheSame.id === item.id
-                        ? { ...TheSame, cantidad: TheSame.cantidad + qty }
+                        ? {
+                              ...TheSame,
+                              cantidad: Number.isFinite(item.stock)
+                                  ? Math.min(TheSame.cantidad + qty, item.stock)
+                                  : TheSame.cantidad + qty,
+                          }
                         : TheSame;
                 })
             );
