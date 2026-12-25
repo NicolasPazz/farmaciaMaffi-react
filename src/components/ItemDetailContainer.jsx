@@ -15,7 +15,7 @@ const ItemDetailContainer = () => {
         fetchOneFromFirebase(idItem)
             .then((result) => setDato(result))
             .catch((err) => console.log(err));
-    }, []);
+    }, [idItem]);
 
     return (
         <>
