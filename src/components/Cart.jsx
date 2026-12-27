@@ -102,7 +102,10 @@ const Cart = () => {
                 AlertOrder(result);
                 ClearCart();
             })
-            .catch((err) => console.log(err));
+            .catch((err) => {
+                console.error(err);
+                toast.error("No se pudo generar la orden, intentá de nuevo");
+            });
     };
 
     return (
