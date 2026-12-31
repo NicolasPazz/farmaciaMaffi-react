@@ -7,15 +7,23 @@ import SearchComponent from "./Searcher";
 const ItemListContainer = () => {
     const [datos, setDatos] = useState([]);
     const [search, setSearch] = useState("");
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
     const { categoryId } = useParams();
 
     const searcher = (e) => {
         setSearch(e.target.value);
     };
     useEffect(() => {
+        setLoading(true);
+        setError(false);
         fetchFromFirebase(categoryId)
             .then((result) => setDatos(result))
-            .catch((e) => console.log(e));
+            .catch((e) => {
+                console.log(e);
+                setError(true);
+            })
+            .finally(() => setLoading(false));
     }, [categoryId]);
 
     useEffect(() => {
@@ -35,7 +43,7 @@ const ItemListContainer = () => {
         <>
             {SearchComponent(search, searcher)}
 
-            <ItemList items={results} />
+            <ItemList items={results} loading={loading} error={error} />
         </>
     );
 };
